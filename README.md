@@ -2,7 +2,9 @@
 
 A web app for managing financial accounts and their transactions: create accounts, record money coming in and going out, track running balances, and export account statements as PDF.
 
-Built with **Laravel 12**, Blade, Bootstrap 5 and Vite. The interface supports Arabic (right-to-left).
+Built with **Laravel 12**, Blade, Bootstrap 5 and Vite, with an Arabic (right-to-left) interface.
+
+![Dashboard](docs/screenshots/dashboard.png)
 
 ## Features
 
@@ -12,6 +14,16 @@ Built with **Laravel 12**, Blade, Bootstrap 5 and Vite. The interface supports A
 - **PDF statements** — download a statement for any account, rendered right-to-left with mPDF.
 - **Users** — manage who can log in.
 - **Authentication** — login-protected; guests only see the login page.
+
+## Screenshots
+
+| Account transactions | PDF account statement |
+|---|---|
+| ![Account transactions](docs/screenshots/account.png) | ![PDF statement](docs/screenshots/statement.png) |
+
+| All transactions | Login |
+|---|---|
+| ![Transactions](docs/screenshots/transactions.png) | ![Login](docs/screenshots/login.png) |
 
 ## Tech stack
 
