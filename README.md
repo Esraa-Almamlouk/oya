@@ -37,7 +37,7 @@ cp .env.example .env
 php artisan key:generate
 
 touch database/database.sqlite   # skip if you use MySQL and set DB_* in .env
-php artisan migrate --seed
+php artisan migrate --seed   # set ADMIN_EMAIL / ADMIN_PASSWORD in .env first
 
 npm run dev          # in one terminal
 php artisan serve    # in another
@@ -45,14 +45,16 @@ php artisan serve    # in another
 
 Open http://127.0.0.1:8000.
 
-### Default login
+### Admin login
 
-The seeder creates an admin user:
+Before seeding, set the first admin's login in `.env`:
 
-- Email: `admin@oya.ly`
-- Password: `Admin@12345`
+```env
+ADMIN_EMAIL=you@example.com
+ADMIN_PASSWORD=choose-a-strong-password
+```
 
-Change this password after your first login, and never use the seeded credentials in production.
+If you leave `ADMIN_PASSWORD` empty, the seeder generates a random password and prints it in the terminal.
 
 ## Project structure
 

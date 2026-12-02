@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -16,13 +17,21 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $email = config('app.admin.email');
+        $password = config('app.admin.password');
+
+        if (blank($password)) {
+            $password = Str::password(16);
+            $this->command?->warn("ADMIN_PASSWORD is not set in .env, so a random one was generated: {$password}");
+        }
+
         User::updateOrCreate(
-            ['email' => 'admin@oya.ly'],
+            ['email' => $email],
             [
                 'name' => 'Admin',
                 'phone' => '0910000000',
                 'is_active' => 1,
-                'password' => Hash::make('Admin@12345'),
+                'password' => Hash::make($password),
             ]
         );
     }
